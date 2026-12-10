@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="odev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:odev2"
+    Title="BSM352 Ödev 2"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#17151D"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.TabBarBackgroundColor="#17151D"
+    Shell.TabBarForegroundColor="#B99AF7"
+    Shell.TabBarUnselectedColor="#B0B5C0"
+    Shell.TabBarTitleColor="White">
+
+    <TabBar>
+        <ShellContent
+            Title="Ana Sayfa"
+            ContentTemplate="{DataTemplate local:MainPage}" />
+
+        <ShellContent
+            Title="Kredi"
+            ContentTemplate="{DataTemplate local:CreditPage}" />
+
+        <ShellContent
+            Title="VKİ"
+            ContentTemplate="{DataTemplate local:BmiPage}" />
+
+        <ShellContent
+            Title="Renk"
+            ContentTemplate="{DataTemplate local:ColorPage}" />
+    </TabBar>
+</Shell>

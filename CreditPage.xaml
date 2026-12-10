@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="odev2.CreditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kredi"
+    BackgroundColor="{StaticResource PageColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Kredi hesaplama"
+                       FontSize="27"
+                       FontAttributes="Bold" />
+
+                <Label Text="Kredi bilgilerini girerek aylık taksitini hesapla."
+                       FontSize="15"
+                       TextColor="{StaticResource MutedColor}" />
+            </VerticalStackLayout>
+
+            <Border Padding="18"
+                    Stroke="{StaticResource LineColor}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource CardColor}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Kredi türü"
+                           FontAttributes="Bold" />
+
+                    <Border Padding="10,2"
+                            HeightRequest="64"
+                            Stroke="{StaticResource LineColor}"
+                            StrokeThickness="1"
+                            BackgroundColor="#252A35">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+
+                        <Picker x:Name="LoanTypePicker"
+                                Title="Kredi türü seç"
+                                TitleColor="{StaticResource MutedColor}"
+                                TextColor="{StaticResource InkColor}"
+                                BackgroundColor="Transparent"
+                                FontSize="16"
+                                HeightRequest="58"
+                                SelectedIndexChanged="OnLoanTypeChanged">
+                            <Picker.Items>
+                                <x:String>İhtiyaç Kredisi</x:String>
+                                <x:String>Taşıt Kredisi</x:String>
+                                <x:String>Konut Kredisi</x:String>
+                                <x:String>Ticari Kredi</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Border>
+
+                    <Label x:Name="SelectedLoanTypeLabel"
+                           Text="Henüz kredi türü seçilmedi."
+                           FontSize="14"
+                           TextColor="{StaticResource AccentColor}" />
+
+                    <Label Text="Kredi tutarı (TL)"
+                           FontAttributes="Bold" />
+                    <Entry x:Name="AmountEntry"
+                           Placeholder="Örnek: 100000"
+                           Keyboard="Numeric" />
+
+                    <Label Text="Yıllık faiz oranı (%)"
+                           FontAttributes="Bold" />
+                    <Entry x:Name="InterestEntry"
+                           Placeholder="Örnek: 3,5"
+                           Keyboard="Numeric" />
+
+                    <Label x:Name="TermLabel"
+                           Text="Vade: 12 ay"
+                           FontAttributes="Bold" />
+
+                    <Slider x:Name="TermSlider"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="12"
+                            MinimumTrackColor="#B99AF7"
+                            MaximumTrackColor="#353A46"
+                            ThumbColor="#B99AF7"
+                            ValueChanged="OnTermChanged" />
+
+                    <Button Text="Taksiti hesapla"
+                            Clicked="OnCalculateClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="18"
+                    Stroke="{StaticResource LineColor}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource CardColor}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Hesaplama sonucu"
+                           FontSize="16"
+                           TextColor="{StaticResource MutedColor}" />
+
+                    <Label x:Name="MonthlyPaymentLabel"
+                           Text="Aylık taksit: —"
+                           FontSize="21"
+                           FontAttributes="Bold" />
+
+                    <Label x:Name="TotalPaymentLabel"
+                           Text="Toplam ödeme: —"
+                           FontSize="17" />
+
+                    <Label x:Name="LoanInfoLabel"
+                           Text="Önce kredi türünü ve diğer bilgileri gir."
+                           FontSize="14"
+                           TextColor="{StaticResource MutedColor}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

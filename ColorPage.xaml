@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="odev2.ColorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Renk"
+    BackgroundColor="#55545A">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label x:Name="TitleLabel"
+                   Text="RGB renk seçici"
+                   FontSize="27"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="RedLabel"
+                   Text="Kırmızı: 128"
+                   FontAttributes="Bold" />
+
+            <Slider x:Name="RedSlider"
+                    Minimum="0"
+                    Maximum="255"
+                    Value="128"
+                    MinimumTrackColor="#B99AF7"
+                    MaximumTrackColor="#D5D2DB"
+                    ThumbColor="#B99AF7"
+                    ValueChanged="OnColorSliderChanged" />
+
+            <Label x:Name="GreenLabel"
+                   Text="Yeşil: 128"
+                   FontAttributes="Bold" />
+
+            <Slider x:Name="GreenSlider"
+                    Minimum="0"
+                    Maximum="255"
+                    Value="128"
+                    MinimumTrackColor="#B99AF7"
+                    MaximumTrackColor="#D5D2DB"
+                    ThumbColor="#B99AF7"
+                    ValueChanged="OnColorSliderChanged" />
+
+            <Label x:Name="BlueLabel"
+                   Text="Mavi: 128"
+                   FontAttributes="Bold" />
+
+            <Slider x:Name="BlueSlider"
+                    Minimum="0"
+                    Maximum="255"
+                    Value="128"
+                    MinimumTrackColor="#B99AF7"
+                    MaximumTrackColor="#D5D2DB"
+                    ThumbColor="#B99AF7"
+                    ValueChanged="OnColorSliderChanged" />
+
+            <Border x:Name="ColorPreview"
+                    HeightRequest="90"
+                    Stroke="#FFFFFF"
+                    StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+            </Border>
+
+            <Label x:Name="HexLabel"
+                   Text="#808080"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Renk kodunu kopyala"
+                    Clicked="OnCopyClicked" />
+
+            <Button Text="Rastgele renk üret"
+                    Clicked="OnRandomColorClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

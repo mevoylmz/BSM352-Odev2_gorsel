@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="odev2.BmiPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="VKİ"
+    BackgroundColor="{StaticResource PageColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Vücut kitle indeksi"
+                       FontSize="27"
+                       FontAttributes="Bold" />
+                <Label Text="Kilo ve boyu kaydırarak ayarla."
+                       FontSize="15"
+                       TextColor="{StaticResource MutedColor}" />
+            </VerticalStackLayout>
+
+            <Border Padding="18"
+                    Stroke="{StaticResource LineColor}"
+                    BackgroundColor="{StaticResource CardColor}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="WeightLabel"
+                           Text="Kilo: 70,0 kg"
+                           FontAttributes="Bold" />
+
+                    <Slider x:Name="WeightSlider"
+                            Minimum="30"
+                            Maximum="180"
+                            Value="70"
+                            MinimumTrackColor="#B99AF7"
+                            MaximumTrackColor="#353A46"
+                            ThumbColor="#B99AF7"
+                            ValueChanged="OnBmiSliderChanged" />
+
+                    <Label x:Name="HeightLabel"
+                           Text="Boy: 170,0 cm"
+                           FontAttributes="Bold" />
+
+                    <Slider x:Name="HeightSlider"
+                            Minimum="100"
+                            Maximum="220"
+                            Value="170"
+                            MinimumTrackColor="#B99AF7"
+                            MaximumTrackColor="#353A46"
+                            ThumbColor="#B99AF7"
+                            ValueChanged="OnBmiSliderChanged" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="20"
+                    Stroke="{StaticResource LineColor}"
+                    BackgroundColor="{StaticResource CardColor}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="VKİ sonucunuz"
+                           FontSize="16"
+                           TextColor="{StaticResource MutedColor}" />
+
+                    <Label x:Name="BmiValueLabel"
+                           FontSize="38"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentColor}" />
+
+                    <Label x:Name="BmiCategoryLabel"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Label Text="VKİ = kilo (kg) / boy² (metre)"
+                           FontSize="13"
+                           TextColor="{StaticResource MutedColor}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

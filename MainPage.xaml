@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="odev2.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Ana Sayfa"
+    BackgroundColor="{StaticResource PageColor}">
+
+    <Grid Padding="24"
+          RowDefinitions="Auto,*">
+
+        <Label Grid.Row="0"
+               Text="BSM352 • ÖDEV 2"
+               FontSize="14"
+               FontAttributes="Bold"
+               TextColor="{StaticResource AccentColor}"
+               HorizontalOptions="Start" />
+
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="14"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center">
+
+            <Border WidthRequest="156"
+                    HeightRequest="156"
+                    Padding="3"
+                    Stroke="{StaticResource AccentColor}"
+                    StrokeThickness="2"
+                    BackgroundColor="{StaticResource CardColor}"
+                    HorizontalOptions="Center">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="78" />
+                </Border.StrokeShape>
+
+                <Image Source="profil.jpeg"
+                       Aspect="AspectFill"
+                       HeightRequest="150"
+                       WidthRequest="150" />
+            </Border>
+
+            <Label Text="Mevlüt Yılmaz"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource InkColor}" />
+
+            <Label Text="Bilgisayar Mühendisliği Öğrencisi"
+                   FontSize="15"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource MutedColor}" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
